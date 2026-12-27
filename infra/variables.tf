@@ -25,7 +25,7 @@ variable "environment" {
 variable "vercel_team_slug" {
   type        = string
   description = "Vercel team slug used for OIDC issuer and audience claims."
-  default     = "kuid-pro"
+  default     = "williampepple1s-projects"
 }
 
 variable "vercel_project_name" {

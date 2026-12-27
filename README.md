@@ -12,7 +12,7 @@ Sister ushering page: https://www.instagram.com/fortyevents_ushers/
 
 On 27 December 2026, the user explicitly authorised using the Instagram portfolio and offered to log in. The connected browser was already signed in. Visible profile details and post captions were reviewed; selected cover photos were downloaded and stored in `public/media`. These are real portfolio images, not stock imagery. Credits and original post links are retained in `src/lib/content.ts` and `public/media/sources.json`. Some are reel cover frames and collages; original full-resolution client photos would improve the gallery further. Do not download or add reel music.
 
-The visible profile described event planning, coordination, décor, corporate, weddings and social events. Verified examples include Tolu & Gbenga’s wedding, the Unilag Alumni 55th Anniversary Awards & Recognition Dinner, and a proposal setup. Marketing copy is newly written; no fabricated reviews, client counts, awards, pricing, addresses, email addresses or phone numbers were added. The text wordmark is a new typographic treatment, not a claim to be the original logo.
+The visible profile described event planning, coordination, décor, corporate, weddings and social events. Verified examples include Tolu & Gbenga’s wedding, the Unilag Alumni 55th Anniversary Awards & Recognition Dinner, and a proposal setup. Marketing copy is newly written; no fabricated reviews, client counts, awards, pricing, addresses, email addresses or phone numbers were added. The official logo and icon live in `public/brand` and are used on the site and as the installable app icon.
 
 ## Current delivery status
 
@@ -24,7 +24,7 @@ The visible profile described event planning, coordination, décor, corporate, w
 - DynamoDB table: `fortyevents-data`
 - Media bucket: `fortyevents-media-628711466156`
 - Media origin: https://fortyevents-media-628711466156.s3.eu-west-1.amazonaws.com
-- Verified on 27 December 2026: homepage and portfolio return 200, photos load from the S3 origin, `/admin` redirects to login, and unauthenticated `GET /api/admin/overview` returns 401.
+- Verified on 27 December 2026: the site is hosted on the Vercel team `williampepple1s-projects`. Homepage returns 200, the brand logo loads, photos load from the S3 origin, `/admin` redirects to login, and unauthenticated `GET /api/admin/overview` returns 401.
 - CloudFront was not used. This AWS account cannot create CloudFront distributions until AWS verifies the account. The frontend is on Vercel and portfolio photos are served from S3.
 - Portfolio image binaries stay in local `public/media` for development and are gitignored. They are not on GitHub.
 - Production admin password is in ignored `.local/production-admin-password.txt`. Do not commit it.
@@ -34,7 +34,7 @@ The visible profile described event planning, coordination, décor, corporate, w
 
 ### Public site
 
-- Responsive green, sage and ivory design, serif typography, photography and custom wordmark.
+- Responsive green, sage and ivory design, serif typography, photography and the official brand logo.
 - Homepage with introduction, services, featured portfolio, process and enquiry form.
 - `/portfolio`: category filters, story details, credits and original Instagram links.
 - WhatsApp and Instagram contact links from the verified profile.
@@ -43,6 +43,7 @@ The visible profile described event planning, coordination, décor, corporate, w
 - Confirmation on successful submission; explicit errors for failed requests.
 - Privacy notice, opt-in anonymous page-view analytics, persistent preferences.
 - Metadata, Open Graph tags, sitemap, robots rules, custom 404 and error page.
+- Installable PWA: web app manifest, home-screen icons, service worker and install prompt.
 - Keyboard focus styles, skip navigation, labelled fields and reduced-motion support.
 
 ### Admin desk
@@ -164,7 +165,7 @@ Manual equivalents:
 terraform -chdir=infra init
 terraform -chdir=infra apply
 npm run media:upload
-vercel deploy --prod --scope kuid-pro --project fortyevents
+vercel deploy --prod --scope williampepple1s-projects --project fortyevents
 ```
 
 ### 4. Smoke test production
@@ -255,8 +256,8 @@ Queries follow DynamoDB pagination. This initial small-business dashboard loads 
 
 ## Remaining business choices and limitations
 
-- Owner to approve copy, the new wordmark and final photo selection.
-- A business email, direct phone number, address, custom domain and original logo were not supplied; none were invented.
+- Owner to approve copy and final photo selection.
+- A business email, direct phone number and address were not supplied; none were invented. The domain fortyevents.com was supplied later and is not attached yet.
 - Image-link management works. Direct photo uploads, S3 upload UI and multi-image galleries are not implemented.
 - Enquiries appear in admin. Automatic email/SMS notifications, a booking calendar, payments and contracts are not implemented.
 - Analytics is intentionally anonymous and approximate; visitors who decline are not counted, bots may inflate accepted counts.

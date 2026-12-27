@@ -4,13 +4,13 @@ import { parseEnv } from 'node:util';
 
 const profile = 'personal';
 const region = 'eu-west-1';
-const scope = 'kuid-pro';
+const scope = 'williampepple1s-projects';
 const project = 'fortyevents';
 const env = { ...process.env, AWS_PROFILE: profile, AWS_REGION: region };
 const aws = process.platform === 'win32' ? 'aws.exe' : 'aws';
 
 function run(command, args, options = {}) {
-  const result = spawnSync(command, args, { env, encoding: 'utf8', stdio: options.input === undefined ? 'inherit' : ['pipe', 'inherit', 'inherit'], input: options.input, shell: process.platform === 'win32' });
+  const result = spawnSync(command, args, { env, encoding: 'utf8', stdio: options.input === undefined ? 'inherit' : ['pipe', 'inherit', 'inherit'], input: options.input, shell: process.platform === 'win32' && command !== process.execPath });
   if (result.error || result.status !== 0) {
     console.error(result.error?.message || `${command} ${args.join(' ')} failed.`);
     process.exit(result.status || 1);

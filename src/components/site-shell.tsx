@@ -4,7 +4,7 @@ import { ArrowUpRight, Menu, X, Instagram } from 'lucide-react';
 import { useState } from 'react';
 import { instagram, whatsapp } from '@/lib/content';
 export function Wordmark() {
-  return <Link className="wordmark" href="/" aria-label="Forty Events home"><span>forty<span className="wordmark-star">✳</span></span><small>E V E N T S</small></Link>;
+  return <Link className="wordmark" href="/" aria-label="Forty Events home"><img className="brand-logo" src="/brand/forty-events-logo.png" alt="Forty Events" width={2172} height={724}/></Link>;
 }
 export function Header() {
   const [open, setOpen] = useState(false);
