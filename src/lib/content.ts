@@ -1,3 +1,5 @@
+import { instagramPortfolio } from './instagram-portfolio';
+
 export const instagram = 'https://www.instagram.com/fortyevents__/';
 export const whatsapp = 'https://wa.me/message/KQDFWXS3NE4YM1';
 export const categories = ['Weddings', 'Corporate', 'Social', 'Proposals'] as const;
@@ -17,6 +19,7 @@ export const projects: Project[] = [
   { id: 'beautiful-yes', title: 'A beautiful yes', category: 'Proposals', image: '/media/event-0.jpg', description: 'An intimate proposal setting, thoughtfully brought together for a moment to remember.', credit: 'From the Forty Events Instagram portfolio', source: 'https://www.instagram.com/fortyevents__/reel/Dd4zyHrtwDj/', featured: true },
   { id: 'reception', title: 'The art of celebration', category: 'Weddings', image: '/media/event-9.jpg', description: 'A closer look at Tolu and Gbenga’s reception, where considered details met a joyful atmosphere.', credit: 'Décor: @eventsbyadunb · MC: @lexie_armani', source: 'https://www.instagram.com/fortyevents__/reel/DfElBMiRw5s/', featured: false },
   { id: 'decor-details', title: 'Every little detail', category: 'Weddings', image: '/media/event-8.jpg', description: 'The finishing touches from Tolu and Gbenga’s celebration, planned by Forty Events with décor by Events by Adunb.', credit: 'Event décor: @eventsbyadunb', source: 'https://www.instagram.com/fortyevents__/reel/DfEovlFxRXR/', featured: false },
+  ...instagramPortfolio,
 ];
 export const services = [
   { number: '01', title: 'Weddings', text: 'A celebration that feels like you. From the first conversation to the final dance, we bring your love story to life.', detail: 'Full planning · Vendor coordination · Wedding day management' },

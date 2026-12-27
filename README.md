@@ -25,11 +25,47 @@ The visible profile described event planning, coordination, décor, corporate, w
 - DynamoDB table: `fortyevents-data`
 - Media bucket: `fortyevents-media-628711466156`
 - Media origin: https://fortyevents-media-628711466156.s3.eu-west-1.amazonaws.com
-- Verified on 27 December 2026: the site is hosted on the Vercel team `williampepple1s-projects` at https://fortyevents.com. Homepage returns 200, the brand logo loads, photos load from the S3 origin, `/admin` redirects to login, and unauthenticated `GET /api/admin/overview` returns 401. `www.fortyevents.com` redirects to the apex domain.
+- Verified on 27 December 2026: the site is hosted on the Vercel team `williampepple1s-projects` at https://fortyevents.com. Homepage returns 200, the brand logo loads, photos load from the S3 origin, `/admin` redirects to login, and unauthenticated `GET /api/admin/overview` returns 401. `www.fortyevents.com` redirects to the apex domain. The same day, the five new Instagram galleries were published and verified on `/portfolio`, followed by five further galleries from the additional event discoveries.
 - CloudFront was not used. This AWS account cannot create CloudFront distributions until AWS verifies the account. The frontend is on Vercel and portfolio photos are served from S3.
 - Portfolio image binaries stay in local `public/media` for development and are gitignored. They are not on GitHub.
 - Production admin password is in ignored `.local/production-admin-password.txt`. Do not commit it.
 - Source is versioned in Git. Portfolio image binaries remain gitignored and are served from S3 in production.
+
+## New portfolio photo collection — 27 December 2026
+
+The user supplied seven Instagram links representing six unique posts; the repeated DaFjwkUDbDa link was processed once. **34 distinct original JPEGs** were downloaded unchanged into gitignored `public/media/portfolio-*.jpg` files (11,610,656 bytes total). Source links, slide numbers, dimensions, SHA-256 digests, caption summaries and credited vendors are recorded in `public/media/sources.json`. Temporary CDN URLs remain only in ignored `.local/portfolio-import` working files.
+
+| Gallery | Post IDs | Photos |
+| --- | --- | ---: |
+| Fieldbase: Engineering Excellence | DdTR09MliMy | 10 |
+| Forever starts here (proposal) | DaFjwkUDbDa | 7 |
+| #TOInfinity26 (wedding and couple portraits) | DVmMG5_DbwO, DVguOjJDaqI | 9 |
+| #MeetTheTobe2025 | DP33gTFjKV- | 1 |
+| Afterparty moments | DC6nYQrI2uf | 7 |
+
+Five new default portfolio stories are defined in `src/lib/instagram-portfolio.ts` and included by `src/lib/content.ts`. They use the existing multi-photo gallery, and the owner can manage their visibility and details in admin.
+
+This collection was uploaded and published on 27 December 2026. AWS profile `personal` resolved to account `628711466156`. All 34 local originals matched the manifest sizes and SHA-256 digests. Each file was uploaded to `s3://fortyevents-media-628711466156/media/<filename>` with JPEG content type and checksum metadata, then confirmed with `head-object`. Upload finished at 14:02 West Africa Time. All 34 public HTTPS URLs returned 200, `image/jpeg`, and the expected byte size.
+
+The frontend was deployed at 14:04 West Africa Time as `dpl_3MKmdhA8ZUWNXYB38eWqWvh2B3SU` (`https://fortyevents-bx39odzup-williampepple1s-projects.vercel.app`), aliased to https://fortyevents.com. Live `/portfolio` returned 200 and showed the five new stories alongside the existing five. Fieldbase opened with 10 photos, Forever starts here with 7, #TOInfinity26 with 9, #MeetTheTobe2025 with 1, and Afterparty moments with 7. Photo navigation, category filters, source links and credits were checked on desktop and Fieldbase was also opened on a mobile viewport. Every new displayed photo resolved to the S3 origin and loaded. Homepage, `/admin` redirect, unauthenticated overview 401, and the `www` redirect remained intact. Photo binaries stay out of Git. No production DynamoDB records were seeded or changed.
+
+## Additional event collection, 27 December 2026
+
+Five further occasions from the Instagram profile review were collected the same day. **17 distinct JPEGs** were downloaded unchanged into gitignored `public/media/portfolio-*.jpg` files. Related birthday posts were kept as one occasion. House of Stark grand opening and Christmas/pop-up decor remain separate stories. Two blank bridal stills (`DEIfCA6oejh`, `DEIe9h3IkAw`) were excluded. The bride is named Lanle from the verified graphic; no full name was inferred from `@lanle_sterling`. The Christmas story is described as decor work only.
+
+| Gallery | Photos | Notes |
+| --- | ---: | --- |
+| Olori's 60th birthday | 5 | One still and four reel covers |
+| A housewarming celebration | 6 | Three carousel stills and three reel covers |
+| Lanle's bridal shower | 4 | One graphic still and three reel covers |
+| House of Stark grand opening | 1 | Reel cover; separate stills were not confirmed |
+| House of Stark Christmas decor | 1 | Reel cover; caption establishes decor |
+
+These 17 photos are prepared in `src/lib/instagram-portfolio.ts` and `public/media/sources.json`. Temporary CDN URLs remain only in ignored `.local/portfolio-import-2` working files. The previous 34-photo collection is unchanged.
+
+This additional collection was uploaded and published on 27 December 2026. AWS profile `personal` resolved to account `628711466156`. All 17 local originals matched the source sizes and SHA-256 digests. Each file was uploaded to `s3://fortyevents-media-628711466156/media/<filename>` with JPEG content type and checksum metadata, then confirmed with `head-object`. Upload finished at 14:35 West Africa Time. All 17 public HTTPS URLs returned 200, `image/jpeg`, and the expected byte size.
+
+The frontend was deployed at 14:37 West Africa Time as `dpl_BppGN4Q7xnSaFUa7EaZqaJ6uMbEt` (`https://fortyevents-vvv9ugg3m-williampepple1s-projects.vercel.app`), aliased to https://fortyevents.com. Live `/portfolio` returned 200 and showed the five new stories alongside the existing ten. Olori's 60th birthday opened with 5 photos, the housewarming with 6, Lanle's bridal shower with 4, and each House of Stark story with 1. Photo navigation, Social and Corporate filters, source links and credits were checked on desktop, and the House of Stark grand opening was also opened on a mobile viewport. Every new displayed photo resolved to the S3 origin and loaded. Fieldbase still opened with 10 photos. Homepage, `/admin` redirect, unauthenticated overview 401, and the `www` redirect remained intact. Photo binaries stay out of Git. No production DynamoDB records were seeded or changed.
 
 ## Features
 

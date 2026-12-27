@@ -23,3 +23,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Portfolio collection status
+
+The 27 December 2026 Instagram portfolio collections of 34 photos and 17 additional photos have been uploaded to the existing S3 bucket and published on https://fortyevents.com/portfolio. Keep photo binaries out of Git. README.md records collection, upload and live gallery checks.

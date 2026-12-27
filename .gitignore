@@ -21,6 +21,10 @@ public/media/*.webp
 public/media/*.gif
 public/media/*.avif
 
+# Local portfolio upload notes stay out of Git.
+ADDITIONAL_EVENT_DISCOVERIES.md
+PORTFOLIO_UPLOAD_HANDOFF.md
+
 # Terraform
 infra/.terraform/
 infra/*.tfstate
