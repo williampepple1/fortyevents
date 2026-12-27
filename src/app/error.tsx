@@ -1,0 +1,1 @@
+'use client'; export default function ErrorPage({ reset }: { reset: () => void }) { return <main id="main" className="error-page"><h1>A brief pause.</h1><p>Something went wrong while loading this page. Please try again.</p><button className="button" onClick={reset}>Try again</button></main>; }

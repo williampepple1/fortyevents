@@ -1,0 +1,37 @@
+node_modules/
+.next/
+.sst/
+.open-next/
+.npm-cache/
+.local/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+.local-last-deployment.json
+
+# Portfolio photos live in S3, not Git.
+public/media/*.jpg
+public/media/*.jpeg
+public/media/*.png
+public/media/*.webp
+public/media/*.gif
+public/media/*.avif
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/crash.log
+infra/crash.*.log
+infra/override.tf
+infra/override.tf.json
+infra/*_override.tf
+infra/*_override.tf.json
+infra/tfplan
+
+.vercel
+.env*

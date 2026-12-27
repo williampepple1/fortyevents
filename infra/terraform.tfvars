@@ -1,0 +1,6 @@
+aws_profile         = "personal"
+aws_region          = "eu-west-1"
+project_name        = "fortyevents"
+environment         = "production"
+vercel_team_slug    = "kuid-pro"
+vercel_project_name = "fortyevents"

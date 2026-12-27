@@ -1,0 +1,42 @@
+{
+  "name": "fortyevents",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "admin:password": "node scripts/password.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "media:upload": "node scripts/upload-media.mjs",
+    "infra:apply": "terraform -chdir=infra apply",
+    "test:integration": "node scripts/integration.mjs",
+    "build:aws": "open-next build"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "@vercel/oidc-aws-credentials-provider": "^4.0.8",
+    "lucide-react": "^0.468.0",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@opennextjs/aws": "^4.3.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sst": "^4.17.2",
+    "tailwindcss": "4.3.5",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

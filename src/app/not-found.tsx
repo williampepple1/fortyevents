@@ -1,0 +1,1 @@
+import Link from 'next/link'; export default function NotFound() { return <main id="main" className="error-page"><span className="eyebrow">A LITTLE DETOUR</span><h1>This moment<br/>isn’t here.</h1><p>The page you’re looking for may have moved.</p><Link className="button" href="/">Back to Forty Events ↗</Link></main>; }

@@ -1,0 +1,1 @@
+export const metadata = { title: 'Client desk', robots: { index: false, follow: false } }; export default function AdminLayout({children}: {children: React.ReactNode}) {return children;}
