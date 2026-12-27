@@ -61,6 +61,27 @@ export const passwordChangeSchema = z.object({
   current: z.string().min(1).max(256),
   next: z.string().min(12).max(256),
 });
+export const moodBoardSchema = z.object({
+  id: z.uuid().optional(),
+  enquiryId: z.union([z.uuid(), z.literal('')]).optional(),
+  title: z.string().trim().min(2).max(100),
+  clientName: z.string().trim().max(100),
+  eventType: z.string().trim().min(2).max(80),
+  eventDate: z.string().regex(/^$|^\d{4}-\d{2}-\d{2}$/),
+  location: z.string().trim().max(200),
+  direction: z.string().trim().max(4000),
+  keywords: z.array(z.string().trim().min(1).max(40)).max(12),
+  colors: z.array(z.object({
+    id: z.string().min(1).max(40),
+    hex: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Use a six-digit colour such as #1B382F'),
+    label: z.string().trim().max(40),
+  })).max(8),
+  images: z.array(z.object({
+    id: z.string().min(1).max(40),
+    path: imageField,
+    caption: z.string().trim().max(120),
+  })).max(12),
+});
 export const invoiceStatuses = ['Draft', 'Issued', 'Paid'] as const;
 const isoDate = z.string().regex(/^$|^\d{4}-\d{2}-\d{2}$/);
 export const invoiceSchema = z.object({

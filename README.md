@@ -98,6 +98,7 @@ Visit `/admin` (redirects to `/admin/login` until authenticated). Sign in with u
 - Reply by email or WhatsApp from the client phone number.
 - Calendar of upcoming celebrations.
 - Create invoices from a blank form or an enquiry, edit line items and discounts in naira, then download or print a PDF to send to the client.
+- Create mood boards from a blank form or an enquiry. Add a colour palette, keywords, creative direction and inspiration photos, then present or print the board while planning.
 - Archive enquiries; export filtered enquiries to CSV with spreadsheet formula neutralisation.
 - Permanently delete enquiries with an explicit confirmation.
 - Add, edit, feature, hide, reorder, preview and remove portfolio stories. Upload JPEG, PNG or WebP photos, keep a gallery, or use HTTPS image URLs.
@@ -299,6 +300,7 @@ One table, string partition key `pk`, string sort key `sk`.
 | --- | --- | --- |
 | ENQUIRY | UUID | Contact details, event details, consent, status, notes, follow-up, quote, payment markers, tasks, activity, createdAt |
 | INVOICE | UUID | Client details, event details, line items, discount, notes, status, invoice number |
+| MOODBOARD | UUID | Event planning board with client details, palette, keywords, notes and inspiration photos |
 | COUNTER | invoice | Sequential invoice number, no TTL |
 | PROJECT | story slug | Portfolio overrides, gallery, hide/reorder flags or deleted tombstone |
 | CONTENT | site | Editable homepage copy, services and contact links |
@@ -327,7 +329,7 @@ Queries follow DynamoDB pagination. This small-business dashboard loads all enqu
 - Owner to approve copy and final photo selection.
 - A business email, direct phone number and address were not supplied; none were invented.
 - Photo upload writes to `public/media` locally and to S3 in production. `MEDIA_BUCKET` and the Vercel `s3:PutObject` permission are in place.
-- Enquiries appear in admin and are emailed to the owner through Resend when `ENQUIRY_NOTIFY=1`. Invoices can be created and printed as PDFs from the desk. Bank details, a business address and tax IDs were not supplied, so they are not printed on invoices. Card payments, contracts and SMS are not implemented.
+- Enquiries appear in admin and are emailed to the owner through Resend when `ENQUIRY_NOTIFY=1`. Invoices can be created and printed as PDFs from the desk. Mood boards can be created while planning an event. Bank details, a business address and tax IDs were not supplied, so they are not printed on invoices. Card payments, contracts and SMS are not implemented.
 - Analytics is intentionally anonymous and approximate; visitors who decline are not counted, bots may inflate accepted counts.
 - A second admin user, MFA and a client-facing status page were left for later.
 - Never replace actual portfolio evidence with fabricated testimonials or success metrics.

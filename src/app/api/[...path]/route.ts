@@ -7,8 +7,9 @@ import { getAuthHash, getProjects, getSiteContent, getStoredProject, increment, 
 import { calendarDate } from '@/lib/dates';
 import { visitPeriodKeys } from '@/lib/visits';
 import { notifyEnquiry } from '@/lib/email';
-import { enquirySchema, enquiryUpdateSchema, invoiceSchema, passwordChangeSchema, projectSchema, siteContentSchema, type Enquiry } from '@/lib/validation';
+import { enquirySchema, enquiryUpdateSchema, invoiceSchema, moodBoardSchema, passwordChangeSchema, projectSchema, siteContentSchema, type Enquiry } from '@/lib/validation';
 import { invoiceNumber, normalizeInvoice } from '@/lib/invoice';
+import { normalizeMoodBoard, presentMoodBoard } from '@/lib/moodboard';
 import type { Project } from '@/lib/content';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -18,7 +19,7 @@ async function limit(key: string, max: number, seconds: number) {
   return await increment('RATE', key + '#' + bucket, (bucket + 2) * seconds) <= max;
 }
 async function readBody(req: Request) {
-  const maximum = 24576;
+  const maximum = 65536;
   if (Number(req.headers.get('content-length') || 0) > maximum) throw new BodyTooLarge();
   const raw = await req.text();
   if (Buffer.byteLength(raw, 'utf8') > maximum) throw new BodyTooLarge();
@@ -38,11 +39,12 @@ async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] 
     }
     if (req.method === 'GET' && route === 'admin/overview') {
       await keepVisitCounts();
-      const [enquiries, visits, projects, content, invoices] = await Promise.all([list('ENQUIRY'), list('VISITS'), getProjects({ admin: true }), getSiteContent(), list('INVOICE')]);
+      const [enquiries, visits, projects, content, invoices, moodBoards] = await Promise.all([list('ENQUIRY'), list('VISITS'), getProjects({ admin: true }), getSiteContent(), list('INVOICE'), list('MOODBOARD')]);
       return json({
         enquiries: enquiries.map(normalizeEnquiry).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))),
         visits, projects, content,
         invoices: invoices.map(normalizeInvoice).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))),
+        moodBoards: moodBoards.map(row => presentMoodBoard(normalizeMoodBoard(row))).sort((a, b) => String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt))),
         expiresAt: sessionExpiry(req.cookies.get(COOKIE)?.value),
       });
     }
@@ -182,6 +184,27 @@ async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] 
     if (req.method === 'DELETE' && route === 'admin/invoices') {
       const { id } = z.object({ id: z.uuid() }).parse(await readBody(req));
       await remove('INVOICE', id);
+      return json({ ok: true });
+    }
+    if (req.method === 'PUT' && route === 'admin/moodboards') {
+      const data = moodBoardSchema.parse(await readBody(req));
+      const existing = data.id ? (await list('MOODBOARD')).map(normalizeMoodBoard).find(board => board.id === data.id) : undefined;
+      if (data.id && !existing) return json({ error: 'Mood board not found.' }, 404);
+      const id = existing?.id || randomUUID();
+      const createdAt = existing?.createdAt || new Date().toISOString();
+      const board = normalizeMoodBoard({
+        ...data,
+        id,
+        enquiryId: data.enquiryId || '',
+        createdAt,
+        updatedAt: new Date().toISOString(),
+      });
+      await put('MOODBOARD', id, board);
+      return json({ ok: true, moodBoard: presentMoodBoard(board) });
+    }
+    if (req.method === 'DELETE' && route === 'admin/moodboards') {
+      const { id } = z.object({ id: z.uuid() }).parse(await readBody(req));
+      await remove('MOODBOARD', id);
       return json({ ok: true });
     }
     return json({ error: 'Not found.' }, 404);
