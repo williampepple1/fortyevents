@@ -2,7 +2,7 @@
 
 A complete event-planner website for **Forty Events**, built in TypeScript with Next.js App Router, React, Tailwind CSS and Node.js. The Next.js frontend is deployed on Vercel. Production data and media live on AWS in `eu-west-1` with profile `personal`: DynamoDB for enquiries and analytics, and an S3 bucket for portfolio photos. Infrastructure is managed with Terraform.
 
-## Project brief — start here, next agent
+## Project brief: start here, next agent
 
 The owner asked for a beautiful website showcasing Forty Events’ real work, an admin page for monitoring visits and enquiries, AWS deployment using the personal profile, and a README explaining the project for future agents. Preserve this scope and the existing green-and-ivory editorial design.
 
@@ -18,13 +18,14 @@ The visible profile described event planning, coordination, décor, corporate, w
 
 - Public website, portfolio, privacy page, enquiry backend and protected admin dashboard implemented.
 - Local development credentials generated in ignored files; see Local admin below.
-- Live website: https://fortyevents.vercel.app
-- Admin sign-in: https://fortyevents.vercel.app/admin
+- Live website: https://fortyevents.com
+- Admin sign-in: https://fortyevents.com/admin
+- Vercel alias: https://fortyevents.vercel.app
 - AWS account `628711466156`, region `eu-west-1`, profile `personal`
 - DynamoDB table: `fortyevents-data`
 - Media bucket: `fortyevents-media-628711466156`
 - Media origin: https://fortyevents-media-628711466156.s3.eu-west-1.amazonaws.com
-- Verified on 27 December 2026: the site is hosted on the Vercel team `williampepple1s-projects`. Homepage returns 200, the brand logo loads, photos load from the S3 origin, `/admin` redirects to login, and unauthenticated `GET /api/admin/overview` returns 401.
+- Verified on 27 December 2026: the site is hosted on the Vercel team `williampepple1s-projects` at https://fortyevents.com. Homepage returns 200, the brand logo loads, photos load from the S3 origin, `/admin` redirects to login, and unauthenticated `GET /api/admin/overview` returns 401. `www.fortyevents.com` redirects to the apex domain.
 - CloudFront was not used. This AWS account cannot create CloudFront distributions until AWS verifies the account. The frontend is on Vercel and portfolio photos are served from S3.
 - Portfolio image binaries stay in local `public/media` for development and are gitignored. They are not on GitHub.
 - Production admin password is in ignored `.local/production-admin-password.txt`. Do not commit it.
@@ -48,17 +49,25 @@ The visible profile described event planning, coordination, décor, corporate, w
 
 ### Admin desk
 
-Visit `/admin` (redirects to `/admin/login` until authenticated).
+Visit `/admin` (redirects to `/admin/login` until authenticated). Sign in with username `admin` and the admin password.
 
-- Real 30-day page-view chart and counts. Counts represent consented page views, **not unique visitors**.
+- Page-view chart and counts for the last 90 days, 52 weeks, 24 months, and 5 years, plus this week, this month, and this year. Counts represent consented page views, **not unique visitors**. Visit records are kept without the old 400-day expiry.
 - Total and new enquiries, pipeline counts and recent conversations.
-- Search/filter enquiries; inspect contact and event details.
-- Move enquiries through **New → Contacted → Booked → Closed**.
-- Reply via the administrator’s email application.
-- Export filtered enquiries to CSV with spreadsheet formula neutralisation.
+- Today / this-week strip: new enquiries, needs-reply, upcoming events and follow-ups due.
+- Search, filter by status, occasion, budget and date; sort by newest, event date or last update.
+- Unread highlighting; open an enquiry to mark it seen.
+- Move enquiries through **New → Contacted → Booked → Closed**, including inline status changes.
+- Private notes, follow-up dates, needs-reply, quotes, deposit and payment markers, and an event checklist.
+- Activity trail for status, notes, follow-up and archive changes.
+- Reply by email or WhatsApp from the client phone number.
+- Calendar of upcoming celebrations.
+- Create invoices from a blank form or an enquiry, edit line items and discounts in naira, then download or print a PDF to send to the client.
+- Archive enquiries; export filtered enquiries to CSV with spreadsheet formula neutralisation.
 - Permanently delete enquiries with an explicit confirmation.
-- Add, edit, feature and remove portfolio stories. Use permanent HTTPS image URLs or files under `public/media`.
-- No example visitor counts or fake enquiries in the dashboard.
+- Add, edit, feature, hide, reorder, preview and remove portfolio stories. Upload JPEG, PNG or WebP photos, keep a gallery, or use HTTPS image URLs.
+- Edit homepage copy, services and contact links.
+- Change the admin password, see a session-expiry warning, and archive or delete old enquiries.
+- No example visitor counts or fake enquiries in the dashboard. New enquiries are also emailed to the owner.
 
 ## Run locally
 
@@ -109,7 +118,7 @@ A production build can be previewed with `npm start` after setting a real Dynamo
 
 The workflow at `.github/workflows/verify.yml` runs TypeScript, security tests and the Next.js production build on Ubuntu when pushed or manually triggered.
 
-Security tests cover password verification, signed session integrity and expiry, origin checks, enquiry validation and safe portfolio URLs. Integration checks cover authentication, access control, enquiry persistence, status updates, portfolio CRUD and analytics.
+Security tests cover password verification, signed session integrity and expiry, origin checks, enquiry validation, desk helpers, invoice totals and PDFs, site-content limits and safe portfolio URLs. Integration checks cover authentication, access control, enquiry persistence, notes and status updates, portfolio CRUD, hide/reorder, website copy, retention, photo upload and analytics. Do not run the enquiry POST in that script while `ENQUIRY_NOTIFY=1`, because it would email the owner.
 
 ## Deploy to Vercel and AWS personal
 
@@ -135,10 +144,13 @@ Run `npm run admin:password` for a strong new production password, and generate 
 Create ignored `.env.production.local`:
 
 ```dotenv
+ADMIN_USERNAME=admin
 ADMIN_PASSWORD_HASH=the-generated-salt:the-generated-hash
 SESSION_SECRET=a-new-random-secret-at-least-48-characters-long
 # Optional after assigning a custom domain:
 # SITE_URL=https://your-domain.example
+# RESEND_API_KEY=
+# ENQUIRY_NOTIFY=1
 ```
 
 Keep the actual password in the owner’s password manager. This implementation is a single-owner admin desk with no self-service password recovery or MFA. Password reset is an operator action: set a new hash and rotate the session secret, then redeploy.
@@ -174,7 +186,7 @@ vercel deploy --prod --scope williampepple1s-projects --project fortyevents
 - Photo requests resolve to the S3 media origin, not GitHub or the Vercel filesystem.
 - `/admin` redirects to sign-in and rejects an incorrect password.
 - Unauthenticated `GET /api/admin/overview` returns 401.
-- Submit one clearly identified test enquiry, find it in admin, update its status and delete it.
+- Confirm enquiry notification settings without sending a test email to the owner.
 - Accept analytics, load a public page, and confirm a count appears in the dashboard.
 - Add/edit/remove one temporary portfolio story.
 - Sign out and confirm admin access is blocked.
@@ -182,7 +194,7 @@ vercel deploy --prod --scope williampepple1s-projects --project fortyevents
 
 ### Custom domain
 
-No domain was supplied. The default is the Vercel HTTPS URL. When a domain is chosen, add it in Vercel, set `SITE_URL` to the matching HTTPS origin and redeploy. Keep one canonical origin. Update sitemap/Open Graph metadata and verify forms after the domain change.
+The canonical origin is `https://fortyevents.com`. `www.fortyevents.com` redirects to that apex. DNS is hosted at Cloudflare through Hostinger. `SITE_URL` must stay `https://fortyevents.com` so enquiry and admin requests from the custom domain pass the origin check. Keep one canonical origin. After any domain change, update sitemap/Open Graph metadata and verify forms.
 
 ## Architecture and files
 
@@ -193,7 +205,12 @@ No domain was supplied. The default is the Vercel HTTPS URL. When a domain is ch
 | `src/app/privacy/page.tsx` | Privacy notice |
 | `src/app/admin/` | Protected server-side admin entry points and login |
 | `src/app/api/[...path]/route.ts` | Node.js API routes |
-| `src/components/dashboard.tsx` | Admin UI, filters, chart, CRUD and CSV |
+| `src/app/api/admin/upload/route.ts` | Authenticated portfolio photo upload |
+| `src/app/api/admin/invoices/[id]/pdf/route.ts` | Authenticated invoice PDF download and print |
+| `src/components/dashboard.tsx` | Admin desk: enquiries, invoices, calendar, portfolio, website copy and settings |
+| `src/components/invoice-desk.tsx` | Invoice create, edit, PDF download and print |
+| `src/lib/invoice.ts` | Invoice totals, numbering and enquiry prefill |
+| `src/lib/invoice-pdf.ts` | Invoice PDF generation |
 | `src/components/enquiry-form.tsx` | Public enquiry form |
 | `src/components/analytics.tsx` | Consent preferences and page-view tracking |
 | `src/components/portfolio.tsx` | Filters and portfolio dialogs |
@@ -202,6 +219,8 @@ No domain was supplied. The default is the Vercel HTTPS URL. When a domain is ch
 | `src/lib/validation.ts` | Shared Zod validation |
 | `src/lib/db.ts` | DynamoDB and local development persistence |
 | `src/lib/auth.ts` | Password checks, session signing and origin validation |
+| `src/lib/desk.ts` | Enquiry normalisation, activity trail and WhatsApp reply links |
+| `src/lib/upload.ts` | Local or S3 portfolio photo storage |
 | `public/media/` | Local portfolio photos and provenance. Image binaries are gitignored |
 | `infra/` | Terraform for DynamoDB, S3 media and Vercel OIDC |
 | `scripts/deploy.mjs` | Profile check, Terraform, media upload and Vercel deployment wrapper |
@@ -215,15 +234,24 @@ All mutations require an exact matching `Origin` header for `SITE_URL`. Admin AP
 
 | Method | Route | Purpose |
 | --- | --- | --- |
-| POST | `/api/login` | Rate-limited owner sign-in |
+| POST | `/api/login` | Rate-limited owner sign-in with username and password |
 | POST | `/api/logout` | Clear session cookie |
-| POST | `/api/enquiries` | Validate and save an enquiry |
+| POST | `/api/enquiries` | Validate and save an enquiry, then email the owner when `ENQUIRY_NOTIFY=1` |
 | POST | `/api/visits` | Record a consented public-page view |
-| GET | `/api/admin/overview` | Enquiries, page counts and portfolio |
-| PATCH | `/api/admin/enquiries` | Change enquiry status |
+| GET | `/api/admin/overview` | Enquiries, invoices, page counts, portfolio, site copy and session expiry |
+| PUT | `/api/admin/invoices` | Create or update an invoice |
+| DELETE | `/api/admin/invoices` | Delete an invoice |
+| GET | `/api/admin/invoices/:id/pdf` | Download an invoice PDF. Add `?print=1` to open it for printing |
+| GET | `/api/admin/session` | Current session expiry |
+| POST | `/api/admin/password` | Change the admin password |
+| PATCH | `/api/admin/enquiries` | Update status, notes, follow-up, quote, payment markers, tasks or archive |
 | DELETE | `/api/admin/enquiries` | Delete an enquiry |
+| POST | `/api/admin/retention` | Archive old closed enquiries or delete archived enquiries |
 | PUT | `/api/admin/projects` | Create/update a portfolio story |
-| DELETE | `/api/admin/projects` | Hide/remove a portfolio story |
+| PATCH | `/api/admin/projects` | Hide, feature or reorder a story |
+| DELETE | `/api/admin/projects` | Remove a portfolio story |
+| POST | `/api/admin/upload` | Upload a portfolio photo |
+| PUT | `/api/admin/content` | Save homepage copy, services and contact links |
 
 Private API responses use `Cache-Control: no-store`. Session lifetime is eight hours. Login limits are shared across the site (15 attempts / 15 minutes), enquiries are limited to 100 / hour, and analytics to 3,000 / hour. These conservative shared limits avoid storing IP addresses; add a managed edge bot-control solution if traffic grows.
 
@@ -233,14 +261,18 @@ One table, string partition key `pk`, string sort key `sk`.
 
 | pk | sk | Data |
 | --- | --- | --- |
-| ENQUIRY | UUID | Contact details, event details, consent, status, createdAt |
-| PROJECT | story slug | Portfolio overrides or deleted tombstone |
-| VISITS | YYYY-MM-DD#path | Atomic page-view count, TTL |
+| ENQUIRY | UUID | Contact details, event details, consent, status, notes, follow-up, quote, payment markers, tasks, activity, createdAt |
+| INVOICE | UUID | Client details, event details, line items, discount, notes, status, invoice number |
+| COUNTER | invoice | Sequential invoice number, no TTL |
+| PROJECT | story slug | Portfolio overrides, gallery, hide/reorder flags or deleted tombstone |
+| CONTENT | site | Editable homepage copy, services and contact links |
+| AUTH | admin | Password hash after a desk password change |
+| VISITS | YYYY-MM-DD#path, W#YYYY-Www#path, M#YYYY-MM#path, Y#YYYY#path | Atomic page-view count and weekly, monthly, yearly totals. No TTL |
 | RATE | operation#time-bucket | Atomic request counter, TTL |
 
 Default projects come from version-controlled content. DynamoDB overrides merge by ID. A tombstone hides a default story without it reappearing on the next request. An empty gallery stays empty after all defaults are removed.
 
-Queries follow DynamoDB pagination. This initial small-business dashboard loads all enquiries at once; add cursor pagination and date/status indexes for large volumes. Enquiry records intentionally have no automatic expiry; the owner can delete them. Metrics expire after approximately 400 days; TTL deletion is asynchronous.
+Queries follow DynamoDB pagination. This small-business dashboard loads all enquiries at once; add cursor pagination and date/status indexes for large volumes. Enquiry records have no automatic expiry; the owner can archive closed records and delete archived ones from Settings. Rate-limit counters expire asynchronously. Visit counts are kept so the desk can show weekly, monthly, and yearly history.
 
 ## Security and operational notes
 
@@ -257,11 +289,11 @@ Queries follow DynamoDB pagination. This initial small-business dashboard loads 
 ## Remaining business choices and limitations
 
 - Owner to approve copy and final photo selection.
-- A business email, direct phone number and address were not supplied; none were invented. The domain fortyevents.com was supplied later and is not attached yet.
-- Image-link management works. Direct photo uploads, S3 upload UI and multi-image galleries are not implemented.
-- Enquiries appear in admin. Automatic email/SMS notifications, a booking calendar, payments and contracts are not implemented.
+- A business email, direct phone number and address were not supplied; none were invented.
+- Photo upload writes to `public/media` locally and to S3 in production. `MEDIA_BUCKET` and the Vercel `s3:PutObject` permission are in place.
+- Enquiries appear in admin and are emailed to the owner through Resend when `ENQUIRY_NOTIFY=1`. Invoices can be created and printed as PDFs from the desk. Bank details, a business address and tax IDs were not supplied, so they are not printed on invoices. Card payments, contracts and SMS are not implemented.
 - Analytics is intentionally anonymous and approximate; visitors who decline are not counted, bots may inflate accepted counts.
-- Multi-user roles, MFA, audit history, automated privacy-retention policies and a CRM integration are future enhancements.
+- A second admin user, MFA and a client-facing status page were left for later.
 - Never replace actual portfolio evidence with fabricated testimonials or success metrics.
 
 ## Reference documentation

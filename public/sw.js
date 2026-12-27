@@ -1,4 +1,4 @@
-const CACHE = 'fortyevents-shell-v3';
+const CACHE = 'fortyevents-shell-v4';
 const PRECACHE = ['/', '/portfolio', '/privacy', '/offline.html', '/brand/forty-events-logo.png', '/brand/forty-events-icon.png', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
@@ -30,12 +30,12 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith(
-    caches.match(request).then(cached => cached || fetch(request).then(response => {
+    fetch(request).then(response => {
       if (response.ok && (url.pathname.startsWith('/_next/static/') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.css') || url.pathname.endsWith('.js'))) {
         const copy = response.clone();
         caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => undefined);
       }
       return response;
-    })),
+    }).catch(() => caches.match(request)),
   );
 });

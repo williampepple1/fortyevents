@@ -166,6 +166,15 @@ data "aws_iam_policy_document" "vercel_backend" {
       "${aws_dynamodb_table.data.arn}/index/*",
     ]
   }
+
+  statement {
+    sid    = "PortfolioMediaUpload"
+    effect = "Allow"
+    actions = [
+      "s3:PutObject",
+    ]
+    resources = ["${aws_s3_bucket.media.arn}/media/*"]
+  }
 }
 
 resource "aws_iam_role_policy" "vercel_backend" {

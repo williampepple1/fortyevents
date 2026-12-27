@@ -2,7 +2,8 @@
 import { FormEvent, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, LoaderCircle } from 'lucide-react';
 import { whatsapp } from '@/lib/content';
-export default function EnquiryForm() {
+import { calendarDate } from '@/lib/dates';
+export default function EnquiryForm({ whatsappUrl = whatsapp }: { whatsappUrl?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'success'>('idle');
   const [error, setError] = useState('');
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -13,13 +14,13 @@ export default function EnquiryForm() {
       const data = await res.json(); if (!res.ok) throw new Error(data.error); setState('success');
     } catch (e) { setError(e instanceof Error ? e.message : 'Please try again.'); setState('idle'); }
   }
-  if (state === 'success') return <div className="form-success" role="status"><CheckCircle2 size={40}/><h3>Your next chapter starts here.</h3><p>Thank you for telling us about your celebration. Your enquiry is safely with our team.</p><a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">Continue on WhatsApp <ArrowUpRight size={18}/></a><button className="text-link" onClick={() => setState('idle')}>Send another enquiry</button></div>;
+  if (state === 'success') return <div className="form-success" role="status"><CheckCircle2 size={40}/><h3>Your next chapter starts here.</h3><p>Thank you for telling us about your celebration. Your enquiry is safely with our team.</p><a className="text-link" href={whatsappUrl} target="_blank" rel="noreferrer">Continue on WhatsApp <ArrowUpRight size={18}/></a><button className="text-link" onClick={() => setState('idle')}>Send another enquiry</button></div>;
   return <form className="enquiry-form" onSubmit={submit}><div className="form-grid">
     <label>Your name<input autoComplete="name" name="name" placeholder="How should we call you?" minLength={2} maxLength={100} required/></label>
     <label>Email address<input autoComplete="email" type="email" name="email" placeholder="you@example.com" maxLength={254} required/></label>
     <label>Phone / WhatsApp<input autoComplete="tel" type="tel" name="phone" placeholder="+234" minLength={7} maxLength={30} required/></label>
     <label>What are we celebrating?<select name="type" required defaultValue=""><option value="" disabled>Select event type</option>{['Weddings','Corporate','Social','Proposals','Other'].map(t => <option key={t}>{t}</option>)}</select></label>
-    <label>Event date<input aria-label="Event date" name="date" type="date" min={new Date().toISOString().slice(0,10)} required/></label>
+    <label>Event date<input aria-label="Event date" name="date" type="date" min={calendarDate()} required/></label>
     <label>Expected guests<input type="number" name="guests" placeholder="e.g. 200" min={1} max={100000} required/></label>
     <label>Location<input name="location" placeholder="City or venue" minLength={2} maxLength={200} required/></label>
     <label>Budget range (optional)<select name="budget" defaultValue=""><option value="">Let’s discuss</option><option>Under ₦5 million</option><option>₦5–10 million</option><option>₦10–20 million</option><option>₦20 million+</option></select></label>

@@ -5,7 +5,7 @@ import Pwa from '@/components/pwa';
 import { mediaUrl } from '@/lib/media';
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
-  title: { default: 'Forty Events — Beautifully planned. Forever remembered.', template: '%s | Forty Events' },
+  title: { default: 'Forty Events: Beautifully planned. Forever remembered.', template: '%s | Forty Events' },
   description: 'Thoughtful event planning, coordination and décor for weddings, corporate gatherings and social celebrations. Make your next occasion a Forty Events memory.',
   applicationName: 'Forty Events',
   appleWebApp: { capable: true, title: 'Forty Events', statusBarStyle: 'default' },

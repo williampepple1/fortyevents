@@ -52,6 +52,7 @@ run(process.execPath, ['scripts/upload-media.mjs']);
 
 const table = capture('terraform', ['-chdir=infra', 'output', '-raw', 'dynamodb_table']);
 const mediaBaseUrl = capture('terraform', ['-chdir=infra', 'output', '-raw', 'media_base_url']);
+const mediaBucket = capture('terraform', ['-chdir=infra', 'output', '-raw', 'media_bucket']);
 const roleArn = capture('terraform', ['-chdir=infra', 'output', '-raw', 'vercel_role_arn']);
 
 function upsertEnv(name, value, sensitive = false) {
@@ -67,9 +68,15 @@ upsertEnv('DYNAMODB_REGION', region);
 upsertEnv('AWS_ROLE_ARN', roleArn);
 upsertEnv('MEDIA_BASE_URL', mediaBaseUrl);
 upsertEnv('NEXT_PUBLIC_MEDIA_BASE_URL', mediaBaseUrl);
+upsertEnv('MEDIA_BUCKET', mediaBucket);
+upsertEnv('ADMIN_USERNAME', values.ADMIN_USERNAME || 'admin');
 upsertEnv('ADMIN_PASSWORD_HASH', values.ADMIN_PASSWORD_HASH, true);
 upsertEnv('SESSION_SECRET', values.SESSION_SECRET, true);
 if (values.SITE_URL) upsertEnv('SITE_URL', values.SITE_URL);
+if (values.RESEND_API_KEY) upsertEnv('RESEND_API_KEY', values.RESEND_API_KEY, true);
+if (values.RESEND_FROM_EMAIL) upsertEnv('RESEND_FROM_EMAIL', values.RESEND_FROM_EMAIL);
+if (values.ENQUIRY_NOTIFY_EMAIL) upsertEnv('ENQUIRY_NOTIFY_EMAIL', values.ENQUIRY_NOTIFY_EMAIL);
+if (values.ENQUIRY_NOTIFY) upsertEnv('ENQUIRY_NOTIFY', values.ENQUIRY_NOTIFY);
 
 const deployed = capture('vercel', ['deploy', '--prod', '--yes', '--scope', scope, '--project', project]);
 const urlMatch = deployed.match(/https:\/\/[a-zA-Z0-9.-]+\.vercel\.app/);
